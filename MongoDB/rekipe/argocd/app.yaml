@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: mongodb-rekipe
+  namespace: argocd
+spec:
+  project: karned
+  source:
+    repoURL: https://github.com/karned-rekipe/databases.git
+    targetRevision: HEAD
+    path: MongoDB/rekipe/helm
+    helm:
+      valueFiles:
+        - values-karned.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: karned
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
